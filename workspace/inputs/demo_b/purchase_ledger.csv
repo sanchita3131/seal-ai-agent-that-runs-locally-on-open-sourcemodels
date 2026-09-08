@@ -1,0 +1,9 @@
+po_no,po_line,item,qty_billed,unit_price_inr
+PO-4523-001,10,"8in Spool CL600 Sch160 SA-106",4,182500
+PO-4523-001,20,"8in Spool CL600 Sch160 SA-106",6,182500
+PO-4523-001,30,"Butterfly Valve 8in CL600",2,214000
+PO-4523-002,10,"Insulation Jacketing 0.6mm Al",120,1450
+PO-4523-002,20,"Cellular Glass Insulation 100mm",180,2200
+PO-4523-003,10,"UT Couplant (5L)",25,1150
+PO-4523-003,20,"Replacement Flange CL600 RF",3,96500
+PO-4523-004,10,"CUI-resistant Coating 20L",10,18200

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+uv.lock
+
+# Runtime state (indexes, generated docs, netguard logs, sessions)
+workspace/kb_index.npz
+workspace/sessions/
+workspace/outputs/
+workspace/uploads/
+workspace/inputs/uploads/
+workspace/netguard_events.jsonl
+workspace/netguard_sandbox.jsonl
+workspace/.apn_counter
+
+# OS / editor
+.DS_Store
+*.log

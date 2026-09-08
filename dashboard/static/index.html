@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SEAL</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ─────────── sidebar ─────────── -->
+  <aside class="side">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◈</span>
+      <div class="bname">
+        <span class="bt">SEAL</span>
+        <span class="bsub">Sovereign AI · on-prem</span>
+      </div>
+    </div>
+
+    <button class="newchat" id="btn-new" title="Start a fresh conversation">
+      <span class="nc-icon">✚</span> New chat
+    </button>
+
+    <nav class="nav">
+      <button class="nav-item active" id="nav-chat" data-act="chat"><span class="ni">◷</span>Chat</button>
+      <button class="nav-item" id="nav-kb" data-act="kb"><span class="ni">▤</span>Knowledge base</button>
+      <button class="nav-item" id="nav-net" data-act="net"><span class="ni">⬡</span>Air-gap monitor
+        <span class="fdot" id="side-foreign" title="foreign connections">0</span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-model" id="side-model" title="Local model auto-selected for the active task">no model</div>
+      <button class="nav-item" id="theme-toggle"><span class="ni" id="theme-ico">◐</span><span id="theme-label">Theme</span></button>
+    </div>
+  </aside>
+
+  <!-- ─────────── main chat ─────────── -->
+  <main class="chat" id="chat">
+    <header class="chat-head">
+      <div class="ch-title">
+        <span class="site">Meridian PetroFab · Kosiya refinery</span>
+        <span class="ctx" id="head-context">all local · nothing leaves this machine</span>
+      </div>
+      <div class="ch-tools">
+        <span class="pill model" id="model-pill"><span class="dot" id="model-dot"></span><span id="model-pill-label">model auto</span></span>
+        <button class="pill air" id="air-pill" title="Open the air-gap monitor"><span class="dot ok"></span><span id="air-pill-label">foreign&nbsp;0</span></button>
+      </div>
+    </header>
+
+    <div class="thread" id="thread"><div class="spacer" id="thread-spacer"></div></div>
+
+    <div class="composer-wrap" id="composer-wrap">
+      <div class="attach-row" id="attach-row"></div>
+      <div class="model-bar" id="model-bar" title="Which local model owns this task (auto-selected)">
+        <span class="mb-label">Model</span>
+        <span class="seg" id="seg-general"><span class="sg"></span>General
+          <span class="mb-id">qwen2.5vl</span></span>
+        <span class="seg" id="seg-code"><span class="sg"></span>Coding
+          <span class="mb-id">qwen2.5-coder</span></span>
+        <span class="mb-state" id="mb-state">auto per task</span>
+      </div>
+      <div class="composer" id="composer">
+        <label class="clip" id="clip" title="Attach a file (image / scan / PDF / CSV / txt / md — stays on-prem)">
+          <span class="clip-ic">⌁</span>
+          <input type="file" id="file-input" multiple hidden
+                 accept=".png,.jpg,.jpeg,.webp,.pdf,.csv,.txt,.md"/>
+        </label>
+        <textarea id="task-input" rows="1" placeholder="Ask SEAL anything… inspections, approvals, procedures, data"></textarea>
+        <button class="send" id="send-btn" title="Run with SEAL">➤</button>
+        <button class="stop" id="stop-btn" title="Stop" hidden>■</button>
+      </div>
+      <div class="composer-hint">Files, scans, code and questions are processed on this machine by local open-weight models.</div>
+    </div>
+  </main>
+</div>
+
+<!-- ─────────── drawers / overlays ─────────── -->
+<div class="backdrop" id="backdrop" hidden></div>
+
+<section class="drawer" id="kb-drawer" aria-label="Knowledge base">
+  <header class="d-head">
+    <div class="d-title"><span class="ni">▤</span> Knowledge base</div>
+    <button class="x" data-close>✕</button>
+  </header>
+  <div class="d-body">
+    <div class="kb-counts muted" id="kb-counts">—</div>
+
+    <div class="kb-search-row">
+      <input type="search" id="kb-query" placeholder="Search SOPs, manuals, approvals…"/>
+      <button class="mini" id="kb-search-btn">Search</button>
+    </div>
+    <div class="kb-results" id="kb-results"></div>
+
+    <div class="kb-sect-title">Add knowledge files <span class="muted">(md · txt · csv)</span></div>
+    <div class="kb-add-row">
+      <button class="mini primary" id="kb-add-btn">＋ Add files</button>
+      <button class="mini ghost" id="kb-rebuild-btn" title="Re-embed the whole index">Re-index</button>
+      <input type="file" id="kb-add-input" hidden multiple accept=".md,.txt,.csv"/>
+    </div>
+    <div class="muted small" id="kb-add-status">Files are chunked and embedded locally; the index updates automatically.</div>
+
+    <div class="kb-sect-title">Documents <span class="muted" id="kb-doc-count"></span></div>
+    <div class="kb-docs" id="kb-docs"></div>
+  </div>
+</section>
+
+<section class="drawer" id="net-drawer" aria-label="Air-gap monitor">
+  <header class="d-head">
+    <div class="d-title"><span class="ni">⬡</span> Air-gap monitor</div>
+    <button class="x" data-close>✕</button>
+  </header>
+  <div class="d-body">
+    <div class="net-hero">
+      <div class="net-num" id="net-foreign">0</div>
+      <div class="net-cap muted">foreign connections · of <span id="net-total">0</span> live</div>
+      <div class="net-verdict" id="net-verdict">SEAL is air-gapped</div>
+    </div>
+    <button class="mini primary block" id="net-test-btn">Run air-gap self-test ⇄</button>
+    <div class="net-test-results" id="net-test-results"></div>
+
+    <div class="kb-sect-title">Live connections · SEAL + Ollama <span class="muted" id="net-updated"></span></div>
+    <div class="net-conns" id="net-conns"></div>
+
+    <div class="kb-sect-title">Egress guard log</div>
+    <div class="net-feed" id="net-feed"><div class="muted">No outbound attempts recorded.</div></div>
+  </div>
+</section>
+
+<section class="drawer preview" id="prev-drawer" aria-label="Artifact preview">
+  <header class="d-head">
+    <div class="d-title" id="prev-title">Preview</div>
+    <div class="d-actions">
+      <a id="prev-open" class="mini ghost" target="_blank" rel="noreferrer" hidden>Open file</a>
+      <button class="x" data-close>✕</button>
+    </div>
+  </header>
+  <div class="d-body" id="prev-body"></div>
+</section>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
